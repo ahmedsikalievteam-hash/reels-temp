@@ -248,9 +248,8 @@
  },
  {
   "id": "telefon_u2",
-  "status": "error",
-  "caption": "Если бы я понял, что намертво сижу в телефоне, вот как бы я с этим завязал.\n\nХочешь понять, что именно мешает тебе зарабатывать больше? Напиши «КАРТА» в директ — пришлю бесплатную Карту дохода.\n\n8 лет в маркетинге, больше 100 запусков.",
-  "error": "400 https://graph.facebook.com/v21.0/29634756006177770/media: {\"error\":{\"message\":\"Unsupported post request. Object with ID '29634756006177770' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https:\\/\\/developers.facebook.com\\/docs\\/graph-api\",\"type\":\"GraphMethodException\",\"code\":100,\"error_subcode\":33,\"fbt"
+  "status": "ready",
+  "caption": "Если бы я понял, что намертво сижу в телефоне, вот как бы я с этим завязал.\n\nХочешь понять, что именно мешает тебе зарабатывать больше? Напиши «КАРТА» в директ — пришлю бесплатную Карту дохода.\n\n8 лет в маркетинге, больше 100 запусков."
  },
  {
   "id": "telefon_u3",

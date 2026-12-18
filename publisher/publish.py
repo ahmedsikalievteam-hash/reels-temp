@@ -51,16 +51,29 @@ def api(method, url, data=None, headers=None, body=None):
         raise RuntimeError(f"{e.code} {url.split('?')[0]}: {e.read().decode()[:500]}")
 
 def publish(path, caption):
-    host = "https://graph.instagram.com/v21.0" if TOKEN.startswith("IG") else "https://graph.facebook.com/v21.0"
-    uid = os.environ.get("IG_USER_ID", "").strip()
-    if uid: pass
-    elif TOKEN.startswith("IG"): uid = api("GET", f"{host}/me?fields=user_id&access_token={TOKEN}")["user_id"]
-    else:
-        pages = api("GET", f"{host}/me/accounts?fields=instagram_business_account&access_token={TOKEN}")["data"]
-        uid = next(p["instagram_business_account"]["id"] for p in pages if p.get("instagram_business_account"))
-    cid = api("POST", f"{host}/{uid}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
-              "share_to_feed": "true", "trial_params": json.dumps({"graduation_strategy": "SS_PERFORMANCE"}),
-              "access_token": TOKEN})["id"]
+    # The token may be an Instagram-Login token (graph.instagram.com) or a Facebook one (graph.facebook.com):
+    # try both hosts and every way to get the account id, keep the first that accepts the container.
+    errs = []; cid = None
+    for host in ("https://graph.instagram.com/v21.0", "https://graph.facebook.com/v21.0"):
+        ids = []
+        if os.environ.get("IG_USER_ID", "").strip(): ids.append(os.environ["IG_USER_ID"].strip())
+        for q_ in ("me?fields=user_id", "me?fields=id"):
+            try:
+                r = api("GET", f"{host}/{q_}&access_token={TOKEN}"); ids.append(str(r.get("user_id") or r.get("id")))
+            except Exception as e: errs.append(str(e)[:200])
+        try:
+            for pg in api("GET", f"{host}/me/accounts?fields=instagram_business_account&access_token={TOKEN}").get("data", []):
+                if pg.get("instagram_business_account"): ids.append(pg["instagram_business_account"]["id"])
+        except Exception as e: errs.append(str(e)[:200])
+        for uid in dict.fromkeys(i for i in ids if i and i != "None"):
+            try:
+                cid = api("POST", f"{host}/{uid}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
+                          "share_to_feed": "true", "trial_params": json.dumps({"graduation_strategy": "SS_PERFORMANCE"}),
+                          "access_token": TOKEN})["id"]
+                print("host", host, "uid", uid); break
+            except Exception as e: errs.append(f"{uid}: {str(e)[:300]}")
+        if cid: break
+    if not cid: raise RuntimeError("\n".join(errs))
     size = os.path.getsize(path)
     with open(path, "rb") as f:
         r = api("POST", f"https://rupload.facebook.com/ig-api-upload/v21.0/{cid}", body=f.read(),
