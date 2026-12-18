@@ -115,7 +115,7 @@ try:
     sh("git", "--work-tree=/tmp", "checkout", br, "--", "video.mp4"); sh("git", "reset", "-q")
     link = publish("/tmp/video.mp4", x["caption"])
 except Exception as e:
-    x["status"] = "error"; x["error"] = str(e)[:400]
+    x["status"] = "error"; x["error"] = str(e)[:4000]
     save(q, f"error {x['id']}")
     issue(f"Публикатор: ошибка {x['id']}", f"Ролик не вышел, повторять не стал.\n\n```\n{e}\n```")
     sys.exit(1)
