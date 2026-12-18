@@ -248,8 +248,9 @@
  },
  {
   "id": "telefon_u2",
-  "status": "ready",
-  "caption": "Если бы я понял, что намертво сижу в телефоне, вот как бы я с этим завязал.\n\nХочешь понять, что именно мешает тебе зарабатывать больше? Напиши «КАРТА» в директ — пришлю бесплатную Карту дохода.\n\n8 лет в маркетинге, больше 100 запусков."
+  "status": "error",
+  "caption": "Если бы я понял, что намертво сижу в телефоне, вот как бы я с этим завязал.\n\nХочешь понять, что именно мешает тебе зарабатывать больше? Напиши «КАРТА» в директ — пришлю бесплатную Карту дохода.\n\n8 лет в маркетинге, больше 100 запусков.",
+  "error": "400 https://graph.instagram.com/v21.0/me: {\"error\":{\"message\":\"Invalid OAuth access token - Cannot parse access token\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ArH_79mKOI2LnQ1kJ_xpuFJ\"}}\n400 https://graph.instagram.com/v21.0/me: {\"error\":{\"message\":\"Invalid OAuth access token - Cannot parse access token\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AOoL_WXvV65uNHnHrxr6Ddm\"}}\n400 https:"
  },
  {
   "id": "telefon_u3",
