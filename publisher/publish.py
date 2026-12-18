@@ -52,7 +52,9 @@ def api(method, url, data=None, headers=None, body=None):
 
 def publish(path, caption):
     host = "https://graph.instagram.com/v21.0" if TOKEN.startswith("IG") else "https://graph.facebook.com/v21.0"
-    if TOKEN.startswith("IG"): uid = api("GET", f"{host}/me?fields=user_id&access_token={TOKEN}")["user_id"]
+    uid = os.environ.get("IG_USER_ID", "").strip()
+    if uid: pass
+    elif TOKEN.startswith("IG"): uid = api("GET", f"{host}/me?fields=user_id&access_token={TOKEN}")["user_id"]
     else:
         pages = api("GET", f"{host}/me/accounts?fields=instagram_business_account&access_token={TOKEN}")["data"]
         uid = next(p["instagram_business_account"]["id"] for p in pages if p.get("instagram_business_account"))

@@ -1,8 +1,10 @@
 name: publish-trial-reel
 # Каждые 4 часа (06:50, 10:50, 14:50, 18:50, 22:50, 02:50 по Еревану) выкладывает 1 пробный рилс.
 on:
-  # schedule:  (включится, когда появится IG_TOKEN)
-    # - cron: "50 2,6,10,14,18,22 * * *"
+  schedule:
+    - cron: "50 2,6,10,14,18,22 * * *"
+  push:
+    branches: [run-now]
   workflow_dispatch:
     inputs:
       force_id:
@@ -22,6 +24,7 @@ jobs:
       - name: Publish
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           FORCE_ID: ${{ github.event.inputs.force_id }}
