@@ -1,0 +1,31 @@
+name: publish-trial-reel
+# Каждые 4 часа (06:50, 10:50, 14:50, 18:50, 22:50, 02:50 по Еревану) выкладывает 1 пробный рилс.
+on:
+  # schedule:
+    # - cron: "50 2,6,10,14,18,22 * * *"
+  push:
+    branches: [run-now]
+  workflow_dispatch:
+    inputs:
+      force_id:
+        description: "id ролика (необязательно)"
+        required: false
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Publish
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          FORCE_ID: ${{ github.event.inputs.force_id }}
+        run: python3 publisher/publish.py

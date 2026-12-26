@@ -1,0 +1,40 @@
+{
+ "dy": -80,
+ "title": {
+  "font": "/home/claude/fonts/tiktok-o16-w600.ttf",
+  "size": 46,
+  "track": 0.13,
+  "stroke": 2.7281021897810223,
+  "join": "round"
+ },
+ "sub2": {
+  "font": "/home/claude/fonts/tiktok-o16-w600.ttf",
+  "size": 30.218978102189784,
+  "track": 0.1,
+  "stroke": 1.6368613138686132,
+  "join": "round"
+ },
+ "cap": {
+  "font": "/home/claude/fonts/tiktok-o16-w600.ttf",
+  "size": 41.8,
+  "track": 0.11,
+  "stroke": 2.4,
+  "join": "round"
+ },
+ "title_text": [
+  "10/10 признаков",
+  "низкого интеллекта"
+ ],
+ "title_bases": [
+  322.842700729927,
+  369.85
+ ],
+ "sub2_text": "(неочевидные)",
+ "sub2_base": 423.2,
+ "cap_base1": 930,
+ "cap_bases2": [
+  908.7,
+  951.3
+ ],
+ "cap_dy": 0
+}
