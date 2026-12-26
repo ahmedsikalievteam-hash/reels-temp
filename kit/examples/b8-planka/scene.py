@@ -25,7 +25,7 @@ def brain(n,a,b,inv):
     if inv: im=np.full((H,W,3),244,np.uint8); c=244*(1-m*.92)[...,None]*np.float32((1,1,1))
     else: im=np.full((H,W,3),(10,9,10),np.uint8); m=m**1.05; c=np.float32((10,9,10))+m[...,None]*np.float32((60,225,186))+(np.clip(m-.72,0,1)*2.2)[...,None]*np.float32((90,20,60))
     y,x=int(500*S-g.shape[0]/2),int(W/2-w/2); im[y:y+g.shape[0],x:x+w]=np.clip(c,0,255).astype(np.uint8); return im
-PH=[(7,7,"mb_4",(1068,1060,1230),"МистерБист"),(8,8,"gv_0",(376,470,560),"Гари Вайнерчук"),(9,9,"hz_2",(376,345,380),"Алекс Хормози")]
+PH=[(7,7,"mb_4",(1068,1060,1230),"МистерБист"),(8,8,"lu_11",(645,800,830),"Михаил Литвин"),(9,9,"hz_2",(376,345,380),"Алекс Хормози")]
 c2=cv2.VideoCapture("/home/claude/edit/b4/src.mp4"); _q=[-9]
 def selfie(k):
     s=C2A+k
@@ -49,7 +49,7 @@ def draw(n):
         for g in range(4): yy=int((380+g*120)*S); im[yy:yy+2,int(100*S):int(620*S)]=(44,42,46)
         cv2.polylines(im,[p],False,LIME,int(5*S),cv2.LINE_AA,4); c=(int(p[-1][0]),int(p[-1][1])); cv2.circle(im,c,int(10*S*16),LIME,-1,cv2.LINE_AA,4); return im
     if inn(n,ws(126),ws(130)): return DARK.copy()
-    for nm,A,B,first in (("ph_studio",ws(130),ws(139),1),("ph_zakat",ws(139),ws(146),0),("ph_ipad",ws(146),J[18],0)):   # только неподвижные кадры: говорящее лицо спорит с голосом
+    for nm,A,B,first in (("ph_studio",ws(130),ws(139),1),("ph_zakat",ws(139),ws(146),0),("ph_set",ws(146),J[18],0)):   # только неподвижные кадры: говорящее лицо спорит с голосом
         if inn(n,A,B):
             u=(n-A)/(B-A); i=pic(nm); im=DARK.copy(); z=1/(1+.07*u); h,w=i.shape[:2]; f=cv2.warpAffine(i,np.float32([[1/z,0,(w-w/z)/2],[0,1/z,(h-h/z)/2]]),(w,h),flags=cv2.INTER_CUBIC); cardv(im,f,(n-A)/9 if first else 1); return im
     im=head(n)

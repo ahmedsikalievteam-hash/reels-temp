@@ -29,11 +29,13 @@ for t in range(len(Q)-1):
         elif e-1/30>=.018: Q[t][1]-=1; e-=1/30
         else: break
         n-=1
-s=edges(*Q[0][:2])[0]; 
+for q in Q:
+    if q[0]==3814: q[0]=3823   # «но при» из первой попытки (GigaAM его не видел)
+    if q[1]==3020: q[1]=3018   # после «процесса» попадал обрывок фальстарта «ко…»
 json.dump({"frames":[q[:2] for q in Q],"main":[q[2] for q in Q]},open("cuts.json","w"))
 Z=[]; n=0; g=[]
 for t,(x,y,_) in enumerate(Q):
-    p=a[x*1600:y*1600].copy(); p=np.pad(p,(0,(y-x)*1600-len(p))); f=288; p[:f]*=np.linspace(0,1,f); p[-f:]*=np.linspace(1,0,f); Z.append(p); n+=y-x
+    p=a[x*1600:y*1600].copy(); p=np.pad(p,(0,(y-x)*1600-len(p))); f=288; g0=1300 if x==3823 else f; p[:g0]*=np.linspace(0,1,g0); p[-f:]*=np.linspace(1,0,f); Z.append(p); n+=y-x
     if t+1<len(Q): g.append((round(n/30,2),round(edges(x,y)[1]+edges(*Q[t+1][:2])[0],3)))
 o=wave.open("base.wav","wb"); o.setnchannels(1);o.setsampwidth(2);o.setframerate(SR);o.writeframes(np.concatenate(Z).astype(np.int16).tobytes()); o.close()
 print("длина",n/30,"тишина на стыках:",*[f"{a}:{float(b)}" for a,b in g])
