@@ -1024,11 +1024,13 @@
   "src": "/home/claude/pub/src_nezrelost.mp4",
   "variant": 3,
   "caption": "Самый неудобный пункт — пятый: «виноват всегда кто-то другой». С деньгами работает так же: пока виноваты рынок, клиенты и алгоритмы, ничего не меняется.\n\nХочешь увидеть, что в твоих продажах зависит от тебя? Напиши «КАРТА» в комментариях — пришлю бесплатный тест на минуту: покажет, где ты теряешь клиентов.",
-  "status": "ready",
+  "status": "published",
   "card": "DeZM8rEvHKo",
   "file": "/home/claude/pub/out2/nezrelost_s3_chb.mp4",
   "file_staryi": "/home/claude/pub/out2/nezrelost_s3.mp4",
-  "chb": 1
+  "chb": 1,
+  "post": "https://www.instagram.com/reel/Dha11L_A9o_/",
+  "published_at": "2026-12-26T21:02:10+04:00"
  },
  {
   "id": "nezrelost_u4",
