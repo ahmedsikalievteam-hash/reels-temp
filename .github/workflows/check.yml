@@ -1,0 +1,23 @@
+name: check-key
+# Сухая проверка ключа Instagram: ничего не публикует
+on:
+  push:
+    branches: [gh-publish]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          T: ${{ secrets.IG_TOKEN }}
+        run: |
+          U=17841400061433029
+          G=https://graph.facebook.com/v21.0
+          [ -n "$T" ] || { echo "::error::нет IG_TOKEN"; exit 1; }
+          for q in "$U?fields=username" "$U/content_publishing_limit?fields=quota_usage" "$U/media?fields=permalink,timestamp&limit=1"; do
+            curl -sS -H "Authorization: Bearer $T" "$G/$q" > r.json
+            python3 -c "import json;d=json.load(open('r.json'));e=d.get('error');print('::error::'+e['message'][:200] if e else '::notice::'+json.dumps(d)[:200])"
+          done
+          grep -q '"error"' r.json && exit 1 || exit 0
