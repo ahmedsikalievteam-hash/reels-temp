@@ -1,15 +1,12 @@
 name: publish-trial-reel
-# Каждые 4 часа (06:50, 10:50, 14:50, 18:50, 22:50, 02:50 по Еревану) выкладывает 1 пробный рилс.
+# Пробные рилсы без Claude. Слоты по Еревану: 01, 05, 09, 13, 17, 21 (в 07 минут). Выключатель: publisher/GLAVNYI.txt (github = публикует этот файл).
+# push в gh-publish — холостой прогон, ничего не публикует.
 on:
-  # schedule:
-    # - cron: "50 2,6,10,14,18,22 * * *"
+  schedule:
+    - cron: "7 1,5,9,13,17,21 * * *"
   push:
-    branches: [run-now]
+    branches: [gh-publish]
   workflow_dispatch:
-    inputs:
-      force_id:
-        description: "id ролика (необязательно)"
-        required: false
 permissions:
   contents: write
   issues: write
@@ -17,15 +14,15 @@ concurrency: { group: publish, cancel-in-progress: false }
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
-      - name: Publish
-        env:
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          sudo mkdir -p /home/claude/pub/out2 && sudo chown -R "$USER" /home/claude
+      - env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          FORCE_ID: ${{ github.event.inputs.force_id }}
-        run: python3 publisher/publish.py
+          DRY: ${{ github.event_name == 'push' && '1' || '0' }}
+        run: python3 publisher/gh_publish.py
