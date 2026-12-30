@@ -103,7 +103,14 @@ inf = json.loads(sh("ffprobe", "-v", "error", "-show_entries", "stream=codec_typ
 v = next(s for s in inf["streams"] if s["codec_type"] == "video"); dur = float(inf["format"]["duration"])
 assert any(s["codec_type"] == "audio" for s in inf["streams"]) and dur > 5 and v["height"] > v["width"], f"битый файл: {inf}"
 note(f"слот {now.astimezone(YER):%H:%M}: {xid}, {dur:.0f} с, {v['width']}x{v['height']}, {os.path.getsize(video)/1e6:.0f} МБ, новых осталось {ost}")
-if DRY: sys.exit()
+if DRY:   # холостой прогон: заодно собрать одну копию
+    k = next((i for i in q if i["status"] == "ready" and i.get("med") and mogu(i)), None)
+    if k and not x.get("med"):
+        ks = f"{P}/src_{k['name']}.mp4"; open(ks, "wb").write(sh("git", "show", f"origin/inbox:v/{k['name']}.mp4"))
+        sh("python3", "publisher/uniq2.py", ks, k["name"], str(k["variant"]), k["med"])
+        kf = f"{P}/out2/{k['name']}_m{k['variant']}_{k['med']}.mp4"
+        note(f"копия {k['id']}: {os.path.getsize(kf)/1e6:.0f} МБ, " + sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", kf).decode().strip() + " с")
+    sys.exit()
 try: link = publish(video, x["caption"])
 except Exception as e:
     zapisat(xid, {"status": "error", "error": str(e)[:1500]}, novye, f"error {xid}")
