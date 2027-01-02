@@ -2749,10 +2749,12 @@
   "src": "/home/claude/pub/src_profil_5_shagov.mp4",
   "variant": 1,
   "caption": "Сколько процентов вышло у тебя? Напиши честно. Если застрял на восьмидесяти, проверь последний шаг: ролики есть, а что делать после них, человеку никто не сказал.\n\nЧтобы не считать проценты на глаз, напиши слово «БЛОГ» в комментариях. Пришлю тест: что у тебя готово, а что осталось.",
-  "status": "ready",
+  "status": "published",
   "file": "/home/claude/pub/src_profil_5_shagov_86.mp4",
   "card": "DemGEDgtoMC",
-  "nov": 2
+  "nov": 2,
+  "published_at": "2027-01-02T22:13:03+04:00",
+  "post": "https://www.instagram.com/reel/Dhs-7eOhO3C/"
  },
  {
   "id": "profil_5_shagov_u2",
