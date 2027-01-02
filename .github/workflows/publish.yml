@@ -1,0 +1,29 @@
+name: publish-trial-reel
+# Пробные рилсы без Claude. Слоты по Еревану: 01, 05, 09, 13, 17, 21 (в течение двух часов после начала слота). Выключатель: publisher/GLAVNYI.txt (github = публикует этот файл).
+# push в gh-publish — холостой прогон, ничего не публикует.
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"   # будит часто, публикует скрипт только в часы слотов и не чаще раза в 200 минут: так опоздание GitHub не срывает слот
+  push:
+    branches: [gh-publish]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, ref: "${{ github.event_name == 'push' && github.ref || 'main' }}" }
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          sudo mkdir -p /home/claude/pub/out2 && sudo chown -R "$USER" /home/claude
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          DRY: ${{ github.event_name == 'push' && '1' || '0' }}
+          SLOT: ${{ github.event_name == 'schedule' && '1' || '0' }}
+        run: python3 publisher/gh_publish.py

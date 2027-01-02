@@ -1,0 +1,6 @@
+{
+  "hooks": {
+    "SessionStart": [{"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/storozh.py\" start", "timeout": 60}]}],
+    "PreToolUse": [{"matcher": "SendUserFile", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/storozh.py\" pre", "timeout": 60}]}]
+  }
+}
